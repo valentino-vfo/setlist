@@ -60,7 +60,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const list=document.getElementById('list');
 const render=()=>{
   list.innerHTML=songs.map((s,i)=>`<li>
-    <a class="song" href="${base+s[3]}#:~:text=Lyrics" target="_blank" rel="noopener">
+    <a class="song" href="${base+s[3]}#:~:text=Lyrics">
       <span class="txt"><span class="t">${esc(s[0])}</span><span class="a">${esc(s[1])}</span></span>
     </a>
   </li>`).join('');
