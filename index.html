@@ -8,7 +8,7 @@
 <title>Setlist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: still, warm, evening – nothing competes with the songs
    IDEA: a plain setlist on a dark stage
@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--bg:#141414;--bg2:#1f1f1f;--ink:#f1f1f1;--soft:#9b9b9b;--line:#2a2a2a;--gold:#f2c46d}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .wrap{max-width:680px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,18px) 64px}
 header{position:relative;padding-bottom:22px;margin-bottom:8px}
 h1{font:600 clamp(36px,7vw,52px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em;text-wrap:balance}
@@ -30,8 +30,8 @@ li:last-child{border-bottom:1px solid var(--line)}
 .song:hover .t,.song:focus-visible .t{color:var(--gold)}
 .song:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .txt{display:flex;flex-direction:column;gap:2px}
-.t{font:600 clamp(20px,4.2vw,26px)/1.2 Fraunces,Georgia,serif;transition:color .2s}
-.a{color:var(--soft);font-size:14px}
+.t{font:400 clamp(28px,6vw,36px)/1.1 "Instrument Serif",Georgia,serif;letter-spacing:.005em;transition:color .2s}
+.a{color:var(--soft);font-size:13px;letter-spacing:.02em;margin-top:4px}
 footer{margin-top:28px;color:var(--soft);font-size:14px;display:flex;justify-content:flex-end}
 .reset{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
 @media(prefers-reduced-motion:reduce){.t{transition:none}}
