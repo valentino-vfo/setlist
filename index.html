@@ -32,10 +32,8 @@ li:last-child{border-bottom:1px solid var(--line)}
 .txt{display:flex;flex-direction:column;gap:2px}
 .t{font:600 clamp(20px,4.2vw,26px)/1.2 Fraunces,Georgia,serif;transition:color .2s}
 .a{color:var(--soft);font-size:14px}
-.key{margin-left:auto;flex:none;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;align-self:center}
 footer{margin-top:28px;color:var(--soft);font-size:14px;display:flex;justify-content:flex-end}
 .reset{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
-@media(max-width:480px){.key{display:none}.song{gap:12px}}
 @media(prefers-reduced-motion:reduce){.t{transition:none}}
 </style>
 </head>
@@ -64,7 +62,6 @@ const render=()=>{
   list.innerHTML=songs.map((s,i)=>`<li>
     <a class="song" href="${base+s[3]}#:~:text=Lyrics" target="_blank" rel="noopener">
       <span class="txt"><span class="t">${esc(s[0])}</span><span class="a">${esc(s[1])}</span></span>
-      <span class="key">${esc(s[2])}</span>
     </a>
   </li>`).join('');
 };
