@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141414">
+<meta name="robots" content="noindex, nofollow">
+<title>Setlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: still, warm, evening – nothing competes with the songs
+   IDEA: a plain setlist on a dark stage
+   PICTURE: the list itself, large
+   COLOUR and TYPE: anthracite, lamplight gold accent; Syne + IBM Plex Sans
+   LAYOUT: one narrow column, big tap targets, works on phone and TV */
+:root{color-scheme:dark;--bg:#141414;--bg2:#1f1f1f;--ink:#f1f1f1;--soft:#9b9b9b;--line:#2a2a2a;--gold:#f2c46d}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,18px) 64px}
+header{position:relative;padding-bottom:22px;margin-bottom:8px}
+h1{font:600 clamp(36px,7vw,52px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--soft);margin:8px 0 0;font-size:16px}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+li:last-child{border-bottom:1px solid var(--line)}
+.song{flex:1;display:flex;align-items:baseline;gap:16px;padding:18px 4px;color:inherit;text-decoration:none;min-height:64px;border-radius:10px}
+.song:hover .t,.song:focus-visible .t{color:var(--gold)}
+.song:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.txt{display:flex;flex-direction:column;gap:2px}
+.t{font:600 clamp(22px,4.6vw,28px)/1.15 Syne,system-ui,sans-serif;letter-spacing:-.01em;transition:color .2s}
+.a{color:var(--soft);font-size:13px;letter-spacing:.02em;margin-top:4px}
+footer{margin-top:28px;color:var(--soft);font-size:14px;display:flex;justify-content:flex-end}
+.reset{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+@media(prefers-reduced-motion:reduce){.t{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <ol id="list"></ol>
+</div>
+<script>
+{
+const base='https://www.multitracks.com/songs/';
+const songs=[
+ ['When You Walk Into The Room','Bryan & Katie Torwalt','E','Bryan-and-Katie-Torwalt/Kingdom-Come/When-You-Walk-Into-the-Room/overview/'],
+ ['Open the Eyes of My Heart','Paul Baloche','Bb','Paul-Baloche/Arise/Open-the-Eyes-of-My-Heart/overview/'],
+ ['Great Are You Lord','All Sons & Daughters','Eb · Capo 3','All-Sons-And-Daughters/All-Sons-And-Daughters-Live/Great-Are-You-Lord/overview/'],
+ ['Worthy of It All','David Brymer','Eb · Capo 3','The-Worship-Initiative/The-Worship-Initiative,-Vol.-25/Worthy-of-It-All/overview/'],
+ ['Build My Life','Housefires','Eb · Capo 3','The-Worship-Initiative/The-Worship-Initiative,-Vol.-14/Build-My-Life/overview/'],
+ ['Oh Lord You’re Beautiful','Keith Green','Eb · Capo 3','The-Worship-Initiative/The-Worship-Initiative,-Vol.-3/Lord-Youre-Beautiful/overview/'],
+ ['The More I Seek You','Kari Jobe','E','Gateway-Worship/Living-For-You/The-More-I-Seek-You/overview/'],
+ ['Make Room','Community Music','Eb','The-Church-Will-Sing/Make-Room/Make-Room/'],
+ ['Rest On Us','Harvest','C','Harvest/There-In-The-Middle/Rest-On-Us/overview/'],
+ ['Raise A Hallelujah','Bethel Music','E','Bethel-Music/Victory/Raise-a-Hallelujah/overview/']
+].sort((a,b)=>a[0].localeCompare(b[0],'en'));
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+const render=()=>{
+  list.innerHTML=songs.map((s,i)=>`<li>
+    <a class="song" href="${base+s[3]}#:~:text=Lyrics">
+      <span class="txt"><span class="t">${esc(s[0])}</span><span class="a">${esc(s[1])}</span></span>
+    </a>
+  </li>`).join('');
+};
+render();
+}
+</script>
+</body>
+</html>
